@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmation</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+<main class="confirmation">
+
+    <div id="confirmation-icon">
+        ✓
+    </div>
+
+    <h1 id="confirmation-title">
+        Order Complete
+    </h1>
+
+    <p>
+        Order Number:
+    </p>
+
+    <h2 id="order-number"></h2>
+
+    <p>
+        Payment Status:
+        <strong id="payment-status"></strong>
+    </p>
+
+    <a
+        href="index.html"
+        class="button">
+
+        Return to Menu
+
+    </a>
+
+</main>
+
+<script>
+
+const order =
+    JSON.parse(
+        localStorage.getItem("currentOrder")
+    );
+
+const paymentStatus =
+    localStorage.getItem("paymentStatus");
+
+if (!order) {
+
+    window.location.href = "index.html";
+
+}
+
+document.getElementById("order-number")
+    .textContent =
+        order.order_number;
+
+document.getElementById("payment-status")
+    .textContent =
+        paymentStatus.toUpperCase();
+
+if (paymentStatus === "paid") {
+
+    document.getElementById(
+        "confirmation-icon"
+    ).textContent = "✓";
+
+    document.getElementById(
+        "confirmation-title"
+    ).textContent =
+        "Payment Successful!";
+
+} else {
+
+    document.getElementById(
+        "confirmation-icon"
+    ).textContent = "✕";
+
+    document.getElementById(
+        "confirmation-title"
+    ).textContent =
+        "Payment Failed";
+
+}
+
+</script>
+
+</body>
+</html>

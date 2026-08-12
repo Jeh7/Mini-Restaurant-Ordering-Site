@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <h1>Checkout</h1>
+
+    <a href="cart.html">
+        ← Cart
+    </a>
+
+</header>
+
+<main>
+
+    <section class="checkout">
+
+        <h2>Order Summary</h2>
+
+        <div id="checkout-items"></div>
+
+        <hr>
+
+        <h2>
+            Total:
+            ₱<span id="checkout-total">
+                0.00
+            </span>
+        </h2>
+
+        <label>
+            Table Number
+        </label>
+
+        <input
+            type="text"
+            id="table-number"
+            placeholder="Example: 5">
+
+        <button onclick="placeOrder()">
+            Place Order
+        </button>
+
+    </section>
+
+</main>
+
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Payment</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h1>💳 Payment</h1>
+</header>
+
+<main>
+
+    <section class="payment-box">
+
+        <h2>Mock Payment</h2>
+
+        <p>
+            Order:
+            <strong id="order-number"></strong>
+        </p>
+
+        <h2>
+            ₱<span id="order-total">0.00</span>
+        </h2>
+
+        <p>
+            This is a simulated payment.
+            No real money will be charged.
+        </p>
+
+        <div class="payment-buttons">
+
+            <button
+                class="success-button"
+                onclick="processPayment('paid')">
+
+                ✓ Simulate Payment Success
+
+            </button>
+
+            <button
+                class="failure-button"
+                onclick="processPayment('failed')">
+
+                ✕ Simulate Payment Failure
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const order =
+    JSON.parse(
+        localStorage.getItem("currentOrder")
+    );
+
+if (!order) {
+
+    window.location.href = "index.html";
+
+}
+
+document.getElementById("order-number")
+    .textContent = order.order_number;
+
+document.getElementById("order-total")
+    .textContent =
+        Number(order.total).toFixed(2);
+
+
+async function processPayment(status) {
+
+    try {
+
+        const response =
+            await fetch(
+                "admin/update_order.php",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        order_id: order.order_id,
+                        payment_status: status
+                    })
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!data.success) {
+
+            alert(data.message);
+
+            return;
+        }
+
+        localStorage.setItem(
+            "paymentStatus",
+            status
+        );
+
+        window.location.href =
+            "confirmation.html";
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to process payment."
+        );
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant QR Code</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+
+        #qrcode {
+            margin: 30px auto;
+            width: 256px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>🍔 Restaurant QR Code</h1>
+
+<p>
+    Scan this QR code to open the menu.
+</p>
+
+<div id="qrcode"></div>
+
+<script src="
+https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js
+"></script>
+
+<script>
+
+const orderingURL =
+    window.location.origin +
+    "/mini-qr-ordering/index.html";
+
+new QRCode(
+    document.getElementById("qrcode"),
+    {
+        text: orderingURL,
+        width: 256,
+        height: 256
+    }
+);
+
+</script>
+
+</body>
+</html>
